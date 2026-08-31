@@ -1,0 +1,15 @@
+name: Test Discord Notification
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send test notification
+        run: |
+          curl -H "Content-Type: application/json" \
+          -d '{"content":"🔔 Discordプッシュ通知テストです！"}' \
+          "${{ secrets.DISCORD_WEBHOOK }}"
